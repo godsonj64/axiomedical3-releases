@@ -1,731 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AXIO Medical — imaging informatics workstation</title>
-<meta name="description" content="AXIO Medical is an imaging informatics workstation for research institutions: on-device segmentation of 117 structures, radiomics, opportunistic CT biomarkers and lung cancer risk, with a read-only link to your PACS. 30-day trial; institutional licensing. Runs offline on macOS and Windows.">
-<meta name="theme-color" content="#0b0c0f">
+<title>AXIO Medical: imaging and radiotherapy research workstation</title>
+<meta name="description" content="AXIO Medical segments, measures and renders CT, MR and PET, and calculates radiotherapy dose by Monte Carlo on your own graphics card. For research and education. 30-day trial.">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AXIO Medical — imaging informatics workstation">
-<meta property="og:description" content="Routine scans turned into structured, verifiable measurements — segmentation, radiomics, opportunistic biomarkers and lung cancer risk — computed on your own workstation.">
+<meta property="og:title" content="AXIO Medical: imaging and radiotherapy research workstation">
+<meta property="og:description" content="AXIO Medical segments, measures and renders CT, MR and PET, and calculates radiotherapy dose by Monte Carlo on your own graphics card. For research and education. 30-day trial.">
 <meta property="og:image" content="https://godsonj64.github.io/axiomedical3-releases/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
+<link rel="stylesheet" href="assets/axio.css">
 </head>
 <body>
+<header class="top"><div class="in">
+  <a href="index.html" aria-label="AXIO Medical home"><img src="img/logo.png" alt="AXIO Medical" width="80" height="34"></a>
+  <nav aria-label="Primary" id="nav">
+    <a href="index.html#radiotherapy">Radiotherapy</a>
+    <a href="index.html#tools">Tools</a>
+    <a href="index.html#pictures">3D</a>
+    <a href="index.html#evidence">Evidence</a>
+    <a href="overview.html">All features</a>
+    <a href="releases.html">Releases</a>
+  </nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="margin:auto"><path d="M3 8h18M3 16h18"/></svg></button>
+  <a class="btn main small" href="index.html#download">Start 30-day trial</a>
+</div></header>
+<main>
 
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
-
-<!-- ───────────────────────── header ───────────────────────── -->
-<header class="sticky top-0 z-50 border-b border-line bg-ground/85 backdrop-blur-md">
-  <div class="wrap flex h-16 items-center gap-8">
-    <a href="#top" class="shrink-0" aria-label="AXIO Medical home"><img src="img/logo.png" alt="AXIO Medical" class="h-7 w-auto" width="66" height="28"></a>
-    <nav id="navLinks" aria-label="Primary"
-         class="absolute left-0 right-0 top-16 hidden flex-col border-b border-line bg-panel px-6 py-2
-                lg:static lg:flex lg:flex-row lg:items-center lg:gap-7 lg:border-0 lg:bg-transparent lg:p-0">
-      <a class="nav-link" href="overview.html">Overview</a>
-      <a class="nav-link" href="#platform">Platform</a>
-      <a class="nav-link" href="#features">Features</a>
-      <a class="nav-link" href="#accuracy">Accuracy</a>
-      <a class="nav-link" href="#imaging">Imaging</a>
-      <a class="nav-link" href="#surfaces">3D surfaces</a>
-      <a class="nav-link" href="#specs">Specifications</a>
-      <a class="nav-link" href="#licensing">Licensing</a>
-    </nav>
-    <div class="ml-auto flex items-center gap-3">
-      <a href="#download" class="btn-primary hidden sm:inline-flex">Start 30-day trial</a>
-      <button id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"
-              class="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-2 hover:bg-panel-2 lg:hidden">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
-      </button>
+<section class="hero">
+  <div class="turn" tabindex="0" role="img" aria-label="A chest in 3D with a radiotherapy dose glowing inside it. Drag, or use the arrow keys, to turn it." data-frames="48" data-src="img/turn/#.webp"><img src="img/turn/00.webp" alt="" fetchpriority="high"></div>
+  <div class="in">
+    <h1>A complete imaging lab on one workstation</h1>
+    <div class="foot">
+      <div>
+        <p class="lede">AXIO Medical segments, measures and renders CT, MR and PET, and calculates radiotherapy dose by Monte Carlo on your own graphics card. Patient images never leave the computer.</p>
+        <div class="row"><a class="btn main" href="#download">Start 30-day trial</a><a class="btn line" href="#evidence">See the evidence</a></div>
+      </div>
+      <p class="fine">A dose calculated by AXIO in a public chest CT, rendered with Blender Cycles, the engine AXIO uses too. <span class="drag">Drag to turn it.</span> For research and education only, not a medical device.</p>
     </div>
   </div>
-</header>
+</section>
 
-<main id="main">
-
-<!-- ───────────────────────── hero ───────────────────────── -->
-<section id="top" class="border-b border-line">
-  <div class="wrap pb-16 pt-16 md:pb-20 md:pt-24">
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-7">
-        <a href="#download" class="mb-6 inline-flex min-h-[32px] items-center gap-2 rounded-full border border-accent/30 bg-accent/[0.06] px-3.5 text-[13px] font-medium text-accent-tint transition-colors hover:border-accent/60">New in 2.8.22 · Faster 3D, more precise AutoSeg <span aria-hidden="true">→</span></a>
-        <h1 class="font-display text-[clamp(2.25rem,5.2vw,3.75rem)] font-bold leading-[1.05] tracking-tightest">
-          Imaging informatics, on your own workstation.
-          <span class="text-accent-tint">Try it for 30 days.</span>
-        </h1>
-      </div>
-      <div class="lg:col-span-5">
-        <p class="text-[17px] leading-[1.7] text-ink-2">
-          AXIO Medical turns routine scans into structured, verifiable measurements — segmentation,
-          radiomics, opportunistic CT biomarkers and lung cancer risk — computed
-          <span class="text-ink-1">locally, alongside your existing PACS</span>, with every number traced
-          back to the source pixels. Images never leave the machine.
-        </p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href="#download" class="btn-primary">Start 30-day trial</a>
-          <a href="#licensing" class="btn-secondary">Institutional licensing</a>
-        </div>
-      </div>
+<section class="field" id="radiotherapy"><div class="in">
+  <div class="two">
+    <h2>Monte Carlo dose, on your own graphics card</h2>
+    <p class="lede" style="margin-top:0">AXIO follows each photon, and every electron it sets free, through the patient. The more photons it follows, the calmer the picture becomes. Move the slider to see a real calculation settle.</p>
+  </div>
+  <div class="settle" data-steps='[{"photons": "1.9 million", "noise": "20%", "time": "0.4 s"}, {"photons": "20 million", "noise": "6.6%", "time": "0.8 s"}, {"photons": "153 million", "noise": "2.4%", "time": "2.5 s"}, {"photons": "1 billion", "noise": "1.0%", "time": "11 s"}]'>
+    <div class="plate"><img src="img/settle-1.webp" alt="Dose in a chest CT after 1.9 million photons" loading=lazy><img src="img/settle-2.webp" alt="Dose in a chest CT after 20 million photons" loading=lazy><img src="img/settle-3.webp" alt="Dose in a chest CT after 153 million photons" loading=lazy><img src="img/settle-4.webp" alt="Dose in a chest CT after 1 billion photons" class=on></div>
+    <div class="panel">
+      <div><label for="photons">Photons followed</label><input id="photons" type="range" min="0" max="3" step="1" value="3"></div>
+      <div><small>Photons</small><output for="photons">1 billion</output></div>
+      <div><small>Uncertainty</small><output for="photons">1.0%</output></div>
+      <div><small>Time</small><output for="photons">11 s</output></div>
     </div>
+  </div>
+  <ul class="points">
+    <li><h3>Your plans, calculated again</h3><p>Monitor units, jaws, leaves, arcs and couch angles are read from the RT Plan. The result is compared with the planning system’s dose.</p></li>
+    <li><h3>Fitted to your machine</h3><p>Start with fifteen published beams. Then fit the beam, leaf gap and output to your own measurements, and use your scanner’s density curve.</p></li>
+    <li><h3>The whole evaluation</h3><p>Dose–volume histograms, goals, gamma, dose sums, radiobiology and structure editing, for one patient or a folder of them.</p></li>
+  </ul>
+</div></section>
 
-    <figure class="mt-14">
-      <div class="figure-frame">
-        <img src="img/hero.webp" width="1600" height="969" fetchpriority="high"
-             alt="AXIO Medical showing an axial chest CT with AI segmentation overlaid: lung lobes, heart, aorta, vertebra and ribs each in their own colour.">
-      </div>
-      <figcaption class="caption">A contrast-enhanced chest CT from the public TCIA LungCT-Diagnosis collection, segmented on-device into 85 anatomical structures in 86 seconds on an Apple M4.</figcaption>
+<section class="field light" id="geant4"><div class="in">
+  <div class="two" style="margin-bottom:clamp(40px,5vw,80px)">
+    <h2>In every patient, about 99% of points match Geant4</h2>
+    <p class="lede" style="margin-top:0">Geant4 is the reference code of particle physics. Eight patients, 64 beam segments, absolute dose with nothing scaled. The fast engine is AXIO’s own pencil beam, which struggles in thin lung.</p>
+  </div>
+  <div class="two wide">
+    <figure class="chart">
+      <div class="key"><span><i style="background:#1f5fd6"></i>Monte Carlo</span><span><i style="background:#8b919a"></i>Fast engine</span></div>
+      <svg id="agree" role="group" aria-label="Share of points that agree with Geant4, by patient" viewBox="0 0 800 430"></svg>
+      <figcaption class="fine">Points that agree within 3% and 2 mm, mean of eight beam segments per patient. Reference doses: DoseRAD2026.</figcaption>
+      <details class="data"><summary>Show the numbers</summary><table><thead><tr><th>Patient</th><th>Region</th><th>Monte Carlo (%)</th><th>Fast engine (%)</th></tr></thead><tbody><tr><td>Abdomen 1</td><td>Abdomen</td><td>99.6</td><td>99.5</td></tr><tr><td>Abdomen 2</td><td>Abdomen</td><td>99.6</td><td>98.2</td></tr><tr><td>Abdomen 3</td><td>Abdomen</td><td>99.7</td><td>95.0</td></tr><tr><td>Chest 1</td><td>Chest</td><td>99.3</td><td>94.4</td></tr><tr><td>Chest 2</td><td>Chest</td><td>99.7</td><td>93.8</td></tr><tr><td>Chest 3</td><td>Chest</td><td>99.1</td><td>86.2</td></tr><tr><td>Chest 4</td><td>Chest</td><td>98.9</td><td>84.5</td></tr><tr><td>Chest 5</td><td>Chest</td><td>99.2</td><td>56.0</td></tr></tbody></table></details>
     </figure>
-
-    <dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-10 md:grid-cols-4">
-      <div><dt class="sr-only">Structures</dt><dd class="stat-num">117</dd><dd class="stat-label">CT structures the segmentation model can label</dd></div>
-      <div><dt class="sr-only">Features</dt><dd class="stat-num">107</dd><dd class="stat-label">radiomic features per structure</dd></div>
-      <div><dt class="sr-only">Biomarkers</dt><dd class="stat-num">15+</dd><dd class="stat-label">opportunistic biomarkers with literature references</dd></div>
-      <div><dt class="sr-only">Offline</dt><dd class="stat-num">0</dd><dd class="stat-label">bytes of patient data sent anywhere</dd></div>
+    <dl class="facts">
+      <div><dt class="num">4.6 s</dt><dd>for a full arc in the abdomen at 1% uncertainty, on an NVIDIA RTX 5050 laptop. In the chest, 3.8 s.</dd></div>
+      <div><dt class="num">−0.9%</dt><dd>in target dose for a head and neck plan, against the planning system.</dd></div>
+      <div><dt class="num">−2.9 to +6.5%</dt><dd>in fifteen brain targets only 8 mm wide. There, your machine’s own leaf gap decides.</dd></div>
     </dl>
   </div>
-</section>
+  <p class="fine" style="margin-top:3rem">No dose here was compared with a measurement. Geant4 and planning systems are calculations too, and the radiotherapy tools are for research only.</p>
+</div></section>
 
-<!-- ───────────────────────── safety ───────────────────────── -->
-<aside class="border-b border-line bg-panel" aria-label="Intended use">
-  <div class="wrap flex flex-col gap-2 py-5 md:flex-row md:items-baseline md:gap-6">
-    <p class="shrink-0 text-[13px] font-semibold text-warn">Research and educational use only</p>
-    <p class="text-[13px] leading-relaxed text-ink-3">AXIO Medical is not a regulated medical device. It has not been cleared by the FDA, CE-marked, or approved by any authority for clinical use. Every output is a decision-support estimate for review by a qualified reader — never a diagnosis.</p>
+<section class="field" id="tools"><div class="in">
+  <div class="two"><h2>One study, every tool</h2><p class="lede" style="margin-top:0">Each step works on the same scan and the same voxels, so every number leads back to the pixels it came from. A series that fails its geometry checks is blocked, not measured wrongly.</p></div>
+  <div class="tools"><div role="tablist" aria-label="Tools" aria-orientation="vertical"><button role="tab" type="button" id="t0" aria-controls="p0" aria-selected="true">Radiotherapy</button><button role="tab" type="button" id="t1" aria-controls="p1" aria-selected="false" tabindex=-1>Segmentation</button><button role="tab" type="button" id="t2" aria-controls="p2" aria-selected="false" tabindex=-1>Vessels and MPR</button><button role="tab" type="button" id="t3" aria-controls="p3" aria-selected="false" tabindex=-1>Biomarkers</button><button role="tab" type="button" id="t4" aria-controls="p4" aria-selected="false" tabindex=-1>Tumour response</button><button role="tab" type="button" id="t5" aria-controls="p5" aria-selected="false" tabindex=-1>Lung cancer risk</button></div><div><figure role="tabpanel" id="p0" aria-labelledby="t0"><img class="shot" src="img/rt-app.webp" data-full="img/rt-app.webp" alt="AXIO Medical: radiotherapy" width="1920" height="1032"><figcaption>Structures, dose and dose–volume curves beside the CT, with every goal checked. This is a demonstration target in a public chest CT, with a dose calculated by AXIO.</figcaption></figure><figure role="tabpanel" id="p1" aria-labelledby="t1" hidden><img class="shot" src="img/seg-contours.webp" data-full="img/seg-contours.webp" alt="AXIO Medical: segmentation" width="1600" height="825" loading=lazy><figcaption>Up to 117 structures in CT and 50 in MR, labelled on your own computer. Here, 85 structures in 56 seconds on an Apple M4. Correct any outline with a brush before you measure.</figcaption></figure><figure role="tabpanel" id="p2" aria-labelledby="t2" hidden><img class="shot" src="img/mpr-app.webp" data-full="img/mpr-app.webp" alt="AXIO Medical: vessels and mpr" width="1920" height="1032" loading=lazy><figcaption>Tilt a plane to any angle in patient millimetres. Click along a vessel for a straightened view, its diameter and area, and the narrowing against two reference sections.</figcaption></figure><figure role="tabpanel" id="p3" aria-labelledby="t3" hidden><img class="shot" src="img/biomarkers.webp" data-full="img/biomarkers.webp" alt="AXIO Medical: biomarkers" width="1600" height="969" loading=lazy><figcaption>Liver fat, emphysema, bone density, aortic size and coronary calcium from scans that already exist. Each value has its reference range, its source and a reason when it cannot be graded.</figcaption></figure><figure role="tabpanel" id="p4" aria-labelledby="t4" hidden><img class="shot" src="img/recist.webp" data-full="img/recist.webp" alt="AXIO Medical: tumour response" width="1600" height="969" loading=lazy><figcaption>One click outlines a lesion in 3D. At the next study AXIO finds it again by the patient’s anatomy, and RECIST 1.1 gives the response. The reader decides.</figcaption></figure><figure role="tabpanel" id="p5" aria-labelledby="t5" hidden><img class="shot" src="img/lungrisk.webp" data-full="img/lungrisk.webp" alt="AXIO Medical: lung cancer risk" width="1600" height="969" loading=lazy><figcaption>A model trained on the National Lung Screening Trial estimates risk for one to six years and shows where it looked. It is valid only for low-dose screening CT. This example scan is outside that group, so its number is not a valid risk.</figcaption></figure></div></div>
+  <div class="row" style="margin-top:3rem"><a class="btn line" href="overview.html">See all features</a></div>
+</div></section>
+
+<section class="field" id="pictures" style="padding-top:0"><div class="in">
+  <div class="two"><h2>Anatomy, straight from the scan</h2><p class="lede" style="margin-top:0">Every shape here was measured in a public scan: organs outlined by AutoSeg, bone and vessels by their own density. AXIO draws the patient live while you work. For the final picture, its Cycles mode uses the engine of your own copy of Blender. Select a picture to enlarge it.</p></div>
+  <div class="gallery"><figure class="big"><img src="img/g-lungs.webp" data-full="img/g-lungs-2x.webp" alt="Lungs, lobe by lobe" loading="lazy"><figcaption><b>Lungs, lobe by lobe.</b> Five lobes and the windpipe outlined by AutoSeg, with the vessels inside them. <small>Outlines by AXIO, rendered with Blender Cycles, the engine AXIO uses too.</small></figcaption></figure><figure class=""><img src="img/g-thorax.webp" data-full="img/g-thorax-2x.webp" alt="Chest from behind" loading="lazy"><figcaption><b>Chest from behind.</b> Bone and lung vessels by their density. <small>Rendered with Blender Cycles, the engine AXIO uses too.</small></figcaption></figure><figure class=""><img src="img/g-liver.webp" data-full="img/g-liver-2x.webp" alt="Liver from the inside" loading="lazy"><figcaption><b>Liver from the inside.</b> Portal and hepatic veins, gallbladder. <small>Outlines by AXIO, rendered with Blender Cycles, the engine AXIO uses too.</small></figcaption></figure><figure class=""><img src="img/g-kidneys.webp" data-full="img/g-kidneys-2x.webp" alt="Kidneys" loading="lazy"><figcaption><b>Kidneys.</b> Aorta, vena cava and portal vein. <small>Outlines by AXIO, rendered with Blender Cycles, the engine AXIO uses too.</small></figcaption></figure><figure class=""><img src="img/ax-organs.webp" data-full="img/ax-organs-2x.webp" alt="Solid organs" loading="lazy"><figcaption><b>Solid organs.</b> Liver, spleen, pancreas, kidneys and gallbladder outlined by AutoSeg, on their own. <small>Rendered with the Blender engine inside AXIO.</small></figcaption></figure><figure class="half"><img src="img/g-surface.webp" data-full="img/g-surface-2x.webp" alt="Surfaces that hold their measured volume" loading="lazy"><figcaption><b>Surfaces that hold their measured volume.</b> The view AXIO draws while you work, 21 structures. <small>Drawn live by AXIO.</small></figcaption></figure><figure class="half"><img src="img/g-orient.webp" data-full="img/g-orient-2x.webp" alt="Coloured by direction" loading="lazy"><figcaption><b>Coloured by direction.</b> Red faces left or right, green front or back, blue head or feet. <small>Drawn live by AXIO.</small></figcaption></figure></div>
+</div></section>
+
+<section class="field light" id="evidence"><div class="in">
+  <div class="two"><h2>Checked against software that shares none of its code</h2><p class="lede" style="margin-top:0">Each part of AXIO was run on public scans and compared with an independent calculation. These are engineering checks for research, not a study of clinical performance.</p></div>
+  <table class="ledger"><thead><tr><th>What was checked</th><th>Compared with</th><th>Result</th></tr></thead><tbody><tr><td>Pixel values</td><td>17,563,648 voxels against pydicom</td><td class=num>0 HU apart</td></tr><tr><td>Region statistics</td><td>Pixels, mean and SD against an independent reference</td><td class=num>960 of 960 equal</td></tr><tr><td>Points picked in 3D</td><td>Against the source voxel in the scan</td><td class=num>19 of 19 exact</td></tr><tr><td>Damaged series</td><td>Geometry faults planted in real scans</td><td class=num>5 of 5 blocked</td></tr><tr><td>Biomarkers</td><td>Recomputed from the same outline in plain numpy</td><td class=num>9 of 9 equal</td></tr><tr><td>Tumour radiomics</td><td>Reference values of the IBSI phantom</td><td class=num>102 of 102</td></tr><tr><td>Structure volumes</td><td>Independent calculation, five patients</td><td class=num>within 0.15%</td></tr><tr><td>Mean structure dose</td><td>Independent calculation, five patients</td><td class=num>within 0.03 Gy</td></tr><tr><td>Monte Carlo dose</td><td>Geant4, eight patients, 3%/2 mm</td><td class=num>98.9% or more</td></tr></tbody></table>
+  <div style="margin-top:clamp(72px,9vw,140px)">
+    <h2>From chest CT to full report in under ten minutes</h2>
+    <div class="pass" aria-hidden="true"><div style="--s:86;--c:#1f5fd6"></div><div style="--s:120;--c:#5b8fe8"></div><div style="--s:3;--c:#0b0d10"></div><div style="--s:358;--c:#b9cdf3"></div></div>
+    <ul class="passkey"><li><b class="num">86 s</b><i style="--c:#1f5fd6"></i>85 structures outlined</li><li><b class="num">120 s</b><i style="--c:#5b8fe8"></i>107 radiomic features for each</li><li><b class="num">3 s</b><i style="--c:#0b0d10"></i>15 biomarkers</li><li><b class="num">358 s</b><i style="--c:#b9cdf3"></i>Lung cancer risk</li></ul>
+    <p class="fine" style="margin-top:1.6rem">A public chest CT on an Apple M4 laptop, with no server and no network.</p>
   </div>
-</aside>
+</div></section>
 
-<!-- ───────────────────────── platform ───────────────────────── -->
-<section id="platform" class="border-b border-line">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow">Platform</p>
-    <h2 class="h-section mt-3 max-w-[22ch]">Three software packages, one installer</h2>
-    <p class="lede mt-4">AXIO Medical 2.8 includes AXIO Workstation, AXIO Engines and AXIO Connect. They install together, work on the same loaded study, and keep every image on the machine.</p>
+<section class="field stay"><div class="in two"><h2>No patient data leaves your computer</h2><p class="lede" style="margin-top:0">The AI runs on the workstation, also on machines with no network. There is no cloud, no telemetry and no account. The link to your PACS only reads, and licence keys are checked offline.</p></div></section>
 
-    <ol class="mt-14 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-      <li class="bg-panel p-6">
-        <span class="font-mono text-[12px] text-accent-tint">Desktop application</span>
-        <h3 class="mt-3 font-display text-[18px] font-semibold">AXIO Workstation</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">DICOM and NIfTI viewing and measurement, fail-closed series integrity checks, linked MPR with MIP, MinIP and mean slabs, and volume, cinematic, path-traced and segmentation-surface 3D.</p>
-      </li>
-      <li class="bg-panel p-6">
-        <span class="font-mono text-[12px] text-accent-tint">On-device AI runtime</span>
-        <h3 class="mt-3 font-display text-[18px] font-semibold">AXIO Engines</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">Segmentation of up to 117 structures, 107 radiomic features per structure, 15+ opportunistic CT biomarkers and lung cancer risk — provisioned on first launch for NVIDIA CUDA, Apple Metal or CPU.</p>
-      </li>
-      <li class="bg-panel p-6">
-        <span class="font-mono text-[12px] text-accent-tint">PACS link</span>
-        <h3 class="mt-3 font-display text-[18px] font-semibold">AXIO Connect</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">Read-only DICOMweb: QIDO-RS search and WADO-RS retrieval over HTTPS, with session-only credentials and de-identified audit events. It never writes to the archive.</p>
-      </li>
-    </ol>
-    <p class="mt-8"><a href="overview.html" class="btn-secondary">Read the full product overview</a></p>
+<section class="field light" id="download"><div class="in">
+  <div class="two"><h2>Try everything for 30 days</h2><p class="lede" style="margin-top:0">The trial has every feature and needs no sign-up. After that, an institutional licence keeps AXIO running, with terms and support agreed with you.</p></div>
+  <div class="get">
+    <div><h3>Windows</h3><p>Version 2.10.0 for Windows 10 and 11, 64-bit.</p><div class="row"><a class="btn main" href="https://github.com/godsonj64/axiomedical3-releases/releases/download/v2.10.0/AXIO.Medical.Setup.2.10.0.exe">Installer, 103 MB</a><a class="btn line" href="https://github.com/godsonj64/axiomedical3-releases/releases/download/v2.10.0/AXIO.Medical.2.10.0.exe">Portable, 103 MB</a></div></div>
+    <div><h3>Mac</h3><p>Version 2.8.22 for macOS 11 and later on Apple Silicon. The Mac build with radiotherapy is not out yet.</p><div class="row"><a class="btn main" href="https://github.com/godsonj64/axiomedical3-releases/releases/download/v2.8.22/AXIO.Medical-2.8.22-arm64.dmg">Disk image, 112 MB</a><a class="btn line" href="https://github.com/godsonj64/axiomedical3-releases/releases/download/v2.8.22/AXIO.Medical-2.8.22-arm64-mac.zip">Zipped app, 123 MB</a></div></div>
   </div>
-</section>
-
-<!-- ───────────────────────── workflow ───────────────────────── -->
-<section id="features" class="border-b border-line">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow">Workflow</p>
-    <h2 class="h-section mt-3 max-w-[20ch]">From DICOM files to a quantitative report</h2>
-    <p class="lede mt-4">One desktop application covers the whole path. Each stage feeds the next on the same voxel grid, so every number traces back to the source pixels.</p>
-
-    <ol class="mt-14 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-      <li class="bg-panel p-6">
-        <span class="font-mono text-[12px] text-accent-tint">01</span>
-        <h3 class="mt-3 font-display text-[18px] font-semibold">Load</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">DICOM, NIfTI and common image formats, or query a PACS read-only through AXIO Connect. CT, MR, X-ray, ultrasound, PET, nuclear medicine and mammography.</p>
-      </li>
-      <li class="bg-panel p-6">
-        <span class="font-mono text-[12px] text-accent-tint">02</span>
-        <h3 class="mt-3 font-display text-[18px] font-semibold">Verify</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">Fail-closed integrity checks on matrix, spacing, orientation, frame of reference and rescale before anything is reconstructed. A failing series is blocked, not silently rendered.</p>
-      </li>
-      <li class="bg-panel p-6">
-        <span class="font-mono text-[12px] text-accent-tint">03</span>
-        <h3 class="mt-3 font-display text-[18px] font-semibold">Reconstruct</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">Linked axial, coronal and sagittal planes with MIP, MinIP and mean slabs, plus WebGPU volume, cinematic and path-traced rendering.</p>
-      </li>
-      <li class="bg-panel p-6">
-        <span class="font-mono text-[12px] text-accent-tint">04</span>
-        <h3 class="mt-3 font-display text-[18px] font-semibold">Segment</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">AutoSeg labels up to 117 structures. Review the masks slice by slice, correct them with a brush, and export them as NIfTI.</p>
-      </li>
-      <li class="bg-panel p-6">
-        <span class="font-mono text-[12px] text-accent-tint">05</span>
-        <h3 class="mt-3 font-display text-[18px] font-semibold">Quantify</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">Radiomic features for every structure, and opportunistic biomarkers — steatosis, emphysema, bone density, aortic diameter, organ volumes — each with its reference range and citation.</p>
-      </li>
-      <li class="bg-panel p-6">
-        <span class="font-mono text-[12px] text-accent-tint">06</span>
-        <h3 class="mt-3 font-display text-[18px] font-semibold">Assess risk</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">A deep-learning risk model estimates 1–6 year lung cancer risk from a single low-dose chest CT, with an attention map of the regions that drove the score.</p>
-      </li>
-    </ol>
+  <div class="two" style="margin-top:clamp(56px,7vw,110px)">
+    <div id="licensing"><h3 style="font-size:1.75rem">Licences for institutions</h3><p style="margin-top:.8rem;color:var(--ink-2)">One key for your department or research group. It is checked on the workstation, so it also works on machines without a network.</p><div class="row"><a class="btn line" href="mailto:godson@axiomaticresearch.com?subject=AXIO%20Medical%20institutional%20licence">Contact licensing</a></div></div>
+    <table class="specs" style="margin-top:0"><tbody>
+      <tr><th scope="row">Memory</th><td>16 GB recommended</td></tr>
+      <tr><th scope="row">Graphics</th><td>NVIDIA CUDA or Apple Metal for the AI, or the processor alone. Monte Carlo dose needs a card with WebGPU.</td></tr>
+      <tr><th scope="row">Disk</th><td>About 6 GB for the AI, 9 GB with an NVIDIA card</td></tr>
+      <tr><th scope="row">Network</th><td>For the first set-up only</td></tr>
+      <tr><th scope="row">Cycles pictures</th><td>Your own copy of Blender 4.2 or newer, optional</td></tr>
+    </tbody></table>
   </div>
-</section>
-
-<!-- ───────────────────────── AI engines ───────────────────────── -->
-<section class="border-b border-line bg-panel/40">
-  <div class="wrap py-20 md:py-28">
-    <div class="grid gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-5">
-        <p class="eyebrow">AXIO Engines</p>
-        <h2 class="h-section mt-3">Four engines, installed for you</h2>
-        <p class="lede mt-4">On first launch AXIO provisions its own Python runtime and isolated environments. It detects NVIDIA CUDA, Apple Metal or CPU and installs the matching build — no Python, compiler or conda required.</p>
-
-        <dl class="mt-10 divide-y divide-line border-y border-line">
-          <div class="py-5">
-            <dt class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><span class="font-display text-[17px] font-semibold">Auto-segmentation</span><span class="font-mono text-[12px] text-ink-4">117 structures</span></dt>
-            <dd class="mt-2 text-[14px] leading-relaxed text-ink-2">Up to 117 structures at 1.5 mm, grouped by system, with per-structure volumes.</dd>
-          </div>
-          <div class="py-5">
-            <dt class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><span class="font-display text-[17px] font-semibold">Radiomics</span><span class="font-mono text-[12px] text-ink-4">107 features</span></dt>
-            <dd class="mt-2 text-[14px] leading-relaxed text-ink-2">107 PyRadiomics features per structure across seven classes, computed on the exact segmentation grid.</dd>
-          </div>
-          <div class="py-5">
-            <dt class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><span class="font-display text-[17px] font-semibold">Opportunistic biomarkers</span><span class="font-mono text-[12px] text-ink-4">15+ measures</span></dt>
-            <dd class="mt-2 text-[14px] leading-relaxed text-ink-2">Measurements a routine CT already contains, graded against published thresholds — and left ungraded where a threshold does not apply, such as fatty-liver criteria on contrast CT.</dd>
-          </div>
-          <div class="py-5">
-            <dt class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><span class="font-display text-[17px] font-semibold">Lung cancer risk</span><span class="font-mono text-[12px] text-ink-4">1–6 year horizon</span></dt>
-            <dd class="mt-2 text-[14px] leading-relaxed text-ink-2">A 1–6 year cumulative risk trajectory with an attention map. Valid only for low-dose screening CT in the population it was trained on.</dd>
-          </div>
-        </dl>
-      </div>
-
-      <figure class="lg:col-span-7 lg:pt-12">
-        <div class="figure-frame">
-          <img src="img/seg-contours.webp" width="1600" height="825" loading="lazy"
-               alt="Axial chest CT at slice 41 of 67 with AI contours around the lung lobes, heart, aorta, vertebra and ribs, beside the Auto-Segmentation panel listing structure volumes.">
-        </div>
-        <figcaption class="caption">AutoSeg on R_013: 85 structures in 56.1 s on Apple Metal, at full resolution. Contour mode on slice 41 of 67. The panel lists every structure with its volume — heart 511 ml, aorta 205 ml, left lower and upper lobes 755 and 745 ml — and any mask can be corrected with a brush before measuring.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────── accuracy ───────────────────────── -->
-<section id="accuracy" class="border-b border-line">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow">Accuracy</p>
-    <h2 class="h-section mt-3 max-w-[22ch]">Verified against independent references</h2>
-    <p class="lede mt-4">Quantitative software is only as good as its checks. Each layer of AXIO has been run on a real, public CT series and compared with an implementation that shares none of its code.</p>
-
-    <div class="mt-14 grid gap-12 lg:grid-cols-12">
-      <ol class="lg:col-span-7">
-        <li class="check">
-          <span class="mt-1 font-mono text-[12px] text-ok">PASS</span>
-          <div><h3 class="font-display text-[17px] font-semibold">Pixel decoding</h3>
-          <p class="mt-1 text-[14px] leading-relaxed text-ink-2">All 17,563,648 voxels decode to the same Hounsfield values as pydicom — a maximum difference of 0 HU.</p></div>
-        </li>
-        <li class="check">
-          <span class="mt-1 font-mono text-[12px] text-ok">PASS</span>
-          <div><h3 class="font-display text-[17px] font-semibold">Reconstruction</h3>
-          <p class="mt-1 text-[14px] leading-relaxed text-ink-2">Slice ordering matches 67 of 67, and every MPR plane and MIP, MinIP and mean slab matches numpy reslicing exactly.</p></div>
-        </li>
-        <li class="check">
-          <span class="mt-1 font-mono text-[12px] text-ok">PASS</span>
-          <div><h3 class="font-display text-[17px] font-semibold">Segmentation</h3>
-          <p class="mt-1 text-[14px] leading-relaxed text-ink-2">The mask produced through the app is voxel-identical to a reference pipeline built directly from the DICOM geometry, and every left- and right-sided organ lands on the correct side.</p></div>
-        </li>
-        <li class="check">
-          <span class="mt-1 font-mono text-[12px] text-ok">PASS</span>
-          <div><h3 class="font-display text-[17px] font-semibold">Biomarkers and radiomics</h3>
-          <p class="mt-1 text-[14px] leading-relaxed text-ink-2">9 of 9 biomarkers and 10 of 10 first-order radiomic features reproduce exactly when recomputed in plain numpy from the same mask.</p></div>
-        </li>
-      </ol>
-
-      <div class="lg:col-span-5">
-        <div class="card">
-          <p class="eyebrow">Test case</p>
-          <dl class="mt-4 space-y-3 text-[14px]">
-            <div class="flex justify-between gap-4"><dt class="text-ink-3">Dataset</dt><dd class="text-right font-mono text-[13px]">TCIA LungCT-Diagnosis R_013</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-ink-3">Scanner</dt><dd class="text-right font-mono text-[13px]">Siemens Sensation 16</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-ink-3">Acquisition</dt><dd class="text-right font-mono text-[13px]">120 kVp · 149 mAs · B40f</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-ink-3">Volume</dt><dd class="text-right font-mono text-[13px]">512 × 512 × 67 · 5 mm</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-ink-3">Hardware</dt><dd class="text-right font-mono text-[13px]">Apple M4 · Metal</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-ink-3">Integrity</dt><dd class="text-right font-mono text-[13px] text-ok">10 / 10 checks pass</dd></div>
-          </dl>
-        </div>
-        <p class="fine mt-5">These checks found a defect in 2.4.0: the volume handed to the segmentation model was rotated 180°, placing organs on the wrong side of the body. Version 2.4.1 corrects it, and the checks now guard it in the test suite.</p>
-      </div>
-    </div>
-
-    <div class="mt-20 grid gap-12 lg:grid-cols-2">
-      <div>
-        <h3 class="font-display text-[20px] font-semibold">Lung volumetry</h3>
-        <p class="mt-1 text-[14px] text-ink-3">Aerated lung within each segmented lobe.</p>
-        <table class="tbl mt-5">
-          <thead><tr><th scope="col">Structure</th><th scope="col" class="text-right">Volume</th></tr></thead>
-          <tbody>
-            <tr><td>Right lower lobe</td><td>1,621 ml</td></tr>
-            <tr><td>Right upper lobe</td><td>1,014 ml</td></tr>
-            <tr><td>Right middle lobe</td><td>810 ml</td></tr>
-            <tr><td>Left lower lobe</td><td>755 ml</td></tr>
-            <tr><td>Left upper lobe</td><td>745 ml</td></tr>
-            <tr class="total"><td>Total aerated lung</td><td>4,945 ml</td></tr>
-          </tbody>
-        </table>
-        <p class="fine mt-4">The lobes sum exactly to the independently reported total, and the right lung (3,444 ml, three lobes) is larger than the left (1,501 ml, two lobes), as anatomy requires. Measured on 5 mm slices, so boundary voxels carry some partial-volume uncertainty.</p>
-      </div>
-      <div>
-        <h3 class="font-display text-[20px] font-semibold">First-order radiomics</h3>
-        <p class="mt-1 text-[14px] text-ink-3">Left lower lobe — a sample of 107 features.</p>
-        <table class="tbl mt-5">
-          <thead><tr><th scope="col">Feature</th><th scope="col" class="text-right">Value</th></tr></thead>
-          <tbody>
-            <tr><td>Mean</td><td>−796.12 HU</td></tr>
-            <tr><td>Median</td><td>−847 HU</td></tr>
-            <tr><td>10th / 90th percentile</td><td>−898 / −630 HU</td></tr>
-            <tr><td>Minimum / maximum</td><td>−1024 / 447 HU</td></tr>
-            <tr><td>Entropy</td><td>3.7349</td></tr>
-            <tr><td>Skewness</td><td>2.9203</td></tr>
-          </tbody>
-        </table>
-        <p class="fine mt-4">Physiologically consistent for aerated lung: a mean near −800 HU, a floor at −1024 HU (air) and a tail toward vessel attenuation.</p>
-      </div>
-    </div>
-
-    <div class="mt-20">
-      <h3 class="font-display text-[20px] font-semibold">Opportunistic biomarkers</h3>
-      <p class="mt-1 text-[14px] text-ink-3">Fifteen measures from the same scan. Each is graded only where its reference applies.</p>
-      <div class="mt-6 grid gap-4 md:grid-cols-2">
-        <div class="metric border-l-ok">
-          <div class="flex items-baseline justify-between gap-4"><h4 class="text-[15px] font-semibold">Emphysema index (LAA%<sub>−950</sub>)</h4><span class="font-mono text-[18px] text-ok">1.0 %</span></div>
-          <p class="mt-1 text-[13.5px] text-ink-2">No significant low-attenuation area.</p>
-          <p class="mt-2 font-mono text-[11px] text-ink-4">ref &lt; 6 % · Lynch 2015 (Fleischner), COPDGene</p>
-        </div>
-        <div class="metric border-l-warn">
-          <div class="flex items-baseline justify-between gap-4"><h4 class="text-[15px] font-semibold">Trabecular attenuation — L1</h4><span class="font-mono text-[18px] text-warn">150 HU</span></div>
-          <p class="mt-1 text-[13.5px] text-ink-2">Reduced trabecular attenuation — possible osteopenia.</p>
-          <p class="mt-2 font-mono text-[11px] text-ink-4">ref ≥ 110 osteopenia / ≥ 160 normal · Pickhardt 2013</p>
-        </div>
-        <div class="metric border-l-ok">
-          <div class="flex items-baseline justify-between gap-4"><h4 class="text-[15px] font-semibold">Spleen volume</h4><span class="font-mono text-[18px] text-ok">265 ml</span></div>
-          <p class="mt-1 text-[13.5px] text-ink-2">Within the typical adult range.</p>
-          <p class="mt-2 font-mono text-[11px] text-ink-4">population volumetry</p>
-        </div>
-        <div class="metric border-l-accent">
-          <div class="flex items-baseline justify-between gap-4"><h4 class="text-[15px] font-semibold">Liver − spleen attenuation</h4><span class="font-mono text-[18px] text-accent-tint">−13 HU</span></div>
-          <p class="mt-1 text-[13.5px] text-ink-2">Reported, not graded: the study is contrast-enhanced (aortic lumen 192 HU), and this criterion is defined on non-contrast CT.</p>
-          <p class="mt-2 font-mono text-[11px] text-ink-4">ref &gt; −10 HU (non-contrast) · Boyce 2010, Kodama 2007</p>
-        </div>
-      </div>
-
-      <figure class="mt-10">
-        <div class="figure-frame">
-          <img src="img/biomarkers.webp" width="1600" height="969" loading="lazy"
-               alt="The Clinical Biomarkers panel: the acquisition and contrast checks, the review controls, and L1 trabecular attenuation of 166 HU flagged normal, with its reference range, its sources and a contrast warning.">
-        </div>
-        <figcaption class="caption">Every biomarker carries its value, its reference range and its source, and is flagged normal, borderline or abnormal. When the scan does not meet a criterion’s conditions the result is left not graded, or carries a warning: here L1 reads 166 HU, normal, with a note that IV contrast adds about 11 HU.</figcaption>
-      </figure>
-    </div>
-
-    <div class="mt-20">
-      <h3 class="font-display text-[20px] font-semibold">How long a full pass takes</h3>
-      <dl class="mt-6 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-        <div class="bg-panel p-5"><dt class="text-[13px] text-ink-3">Segmentation</dt><dd class="stat-num mt-1 text-[24px]">86 s</dd><dd class="mt-1 font-mono text-[11px] text-ink-4">85 structures · Apple GPU</dd></div>
-        <div class="bg-panel p-5"><dt class="text-[13px] text-ink-3">Radiomics</dt><dd class="stat-num mt-1 text-[24px]">120 s</dd><dd class="mt-1 font-mono text-[11px] text-ink-4">85 structures · CPU</dd></div>
-        <div class="bg-panel p-5"><dt class="text-[13px] text-ink-3">Biomarkers</dt><dd class="stat-num mt-1 text-[24px]">3 s</dd><dd class="mt-1 font-mono text-[11px] text-ink-4">15 measures</dd></div>
-        <div class="bg-panel p-5"><dt class="text-[13px] text-ink-3">Lung risk</dt><dd class="stat-num mt-1 text-[24px]">358 s</dd><dd class="mt-1 font-mono text-[11px] text-ink-4">risk-model ensemble · CPU</dd></div>
-      </dl>
-      <p class="fine mt-4">About nine and a half minutes end to end on a laptop, with no server and no network. Most of it is the lung-risk ensemble on CPU; choosing a single model of the ensemble instead finishes that step in about a minute.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────── imaging ───────────────────────── -->
-<section id="imaging" class="border-b border-line bg-panel/40">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow">AXIO Workstation · Imaging</p>
-    <h2 class="h-section mt-3 max-w-[22ch]">Rendering tied to the stored values</h2>
-    <p class="lede mt-4">A WebGPU renderer with a WebGL2 fallback, driven by transfer functions calibrated in Hounsfield units — so what you see follows the data, not an arbitrary colour ramp.</p>
-
-    <div class="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Rendering modes">
-      <button type="button" role="tab" id="t-mpr"   aria-controls="p-mpr"   aria-selected="true"  class="tab">Orthogonal MPR</button>
-      <button type="button" role="tab" id="t-views" aria-controls="p-views" aria-selected="false" class="tab" tabindex="-1">Multi-viewport</button>
-      <button type="button" role="tab" id="t-seg3d" aria-controls="p-seg3d" aria-selected="false" class="tab" tabindex="-1">3D anatomy</button>
-      <button type="button" role="tab" id="t-cine"  aria-controls="p-cine"  aria-selected="false" class="tab" tabindex="-1">Cinematic</button>
-      <button type="button" role="tab" id="t-pt"    aria-controls="p-pt"    aria-selected="false" class="tab" tabindex="-1">Path traced</button>
-    </div>
-
-    <div class="mt-6">
-      <figure role="tabpanel" id="p-mpr" aria-labelledby="t-mpr">
-        <div class="figure-frame"><img src="img/mpr.webp" width="1600" height="969" loading="lazy" alt="Linked axial, coronal and sagittal views of the chest CT with MIP slabs, each pane marked with patient orientation letters."></div>
-        <figcaption class="caption">Linked diagnostic planes with MIP slabs. Every pane is marked with its patient orientation — S/I, R/L, A/P — and the voxel readout reports the true Hounsfield value under the cursor.</figcaption>
-      </figure>
-      <figure role="tabpanel" id="p-views" aria-labelledby="t-views" hidden>
-        <div class="figure-frame"><img src="img/viewports.webp" width="1600" height="823" loading="lazy" alt="Four viewports of the same chest CT: AI contours on a soft-tissue window, a colour map of the shoulder girdle, a lung window, and the upper abdomen."></div>
-        <figcaption class="caption">Four viewports on one series: AI contours on a soft-tissue window (slice 41, WW 400 / WL 40), a colour map of the shoulder girdle (slice 61), the lung window (slice 31, WW 1786 / WL −228) and the upper abdomen with liver, kidneys and stomach (slice 1, WW 400 / WL 40).</figcaption>
-      </figure>
-      <figure role="tabpanel" id="p-seg3d" aria-labelledby="t-seg3d" hidden>
-        <div class="figure-frame"><img src="img/surf-lao-labels.webp" width="1600" height="836" loading="lazy" alt="Surfaces of the five lung lobes, trachea, heart, great vessels, portal and splenic vein and spinal cord, seen from the left anterior oblique."></div>
-        <figcaption class="caption">21 AutoSeg structures as surfaces, left anterior oblique, in the colours of the 2D overlay: five lung lobes, the trachea, the heart and great vessels, the portal and splenic vein, and the spinal cord. Each surface is calibrated to enclose its structure's voxel volume.</figcaption>
-      </figure>
-      <figure role="tabpanel" id="p-cine" aria-labelledby="t-cine" hidden>
-        <div class="figure-frame"><img src="img/cinematic.webp" srcset="img/cinematic.webp 1600w, img/cinematic-2x.webp 3200w" sizes="(min-width: 1264px) 1200px, 95vw" data-full="img/cinematic-2x.webp" width="1600" height="969" loading="lazy" decoding="async" alt="AXIO Medical in Cinematic mode: the lower ribs, lumbar spine, pelvis and hips of an abdominal CT as solid ivory surfaces on black, with the transfer-function editor beside the view."></div>
-        <figcaption class="caption">Cinematic rendering on WebGPU with the Cinematic Bone look, the default for CT in 2.8.18: bone as solid ivory surfaces, strongly enhanced tissue as a thin orange, soft tissue clear. Shadows, ambient occlusion and gloss follow the Hounsfield values, and the view is rendered at one pixel per screen pixel. Abdominal CT, 423 slices of 1&nbsp;mm.</figcaption>
-      </figure>
-      <figure role="tabpanel" id="p-pt" aria-labelledby="t-pt" hidden>
-        <div class="figure-frame"><img src="img/pathtraced.webp" srcset="img/pathtraced.webp 1600w, img/pathtraced-2x.webp 3200w" sizes="(min-width: 1264px) 1200px, 95vw" data-full="img/pathtraced-2x.webp" width="1600" height="969" loading="lazy" decoding="async" alt="AXIO Medical in Path Traced mode: the same abdominal CT, the skeleton as closed ivory surfaces with soft shadows on black."></div>
-        <figcaption class="caption">Unbiased volumetric path tracing of the same series with the same look, refined to 256 samples. Bone is a closed surface, lit by a studio environment, and the finished image is the accumulation itself: nothing in it is denoised.</figcaption>
-      </figure>
-    </div>
-
-    <div class="mt-12 grid gap-12 lg:grid-cols-2">
-        <figure>
-          <div class="figure-frame"><img src="img/detail.webp" data-full="img/detail-2x.webp" width="1600" height="836" loading="lazy" decoding="async" alt="Close view of the lumbar spine, sacrum and iliac wings in Cinematic mode, with fine surface detail on the vertebrae."></div>
-          <figcaption class="caption">A closer view of the lumbar spine and pelvis. 3D is rendered in the screen's own pixels, so on a high-density display the detail is drawn, not stretched from a smaller image.</figcaption>
-        </figure>
-        <figure>
-          <div class="figure-frame"><img src="img/mip.webp" data-full="img/mip-2x.webp" width="1600" height="836" loading="lazy" decoding="async" alt="Maximum intensity projection of the abdominal CT from the front in grey scale: spine, ribs and pelvis bright, soft tissue dark."></div>
-          <figcaption class="caption">Maximum intensity projection on its own grey scale, a CT window from −100 to +1200&nbsp;HU: soft tissue dark, contrast-filled vessels mid-grey, bone bright. A brighter pixel is always a higher value.</figcaption>
-        </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────── 2.8.18 gallery ───────────────────────── -->
-<section id="gallery" class="border-b border-line">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow">New in 2.8.18 · 3D</p>
-    <h2 class="h-section mt-3">Cinematic looks, at full resolution</h2>
-    <p class="lede mt-4">Four transfer functions made for the lit modes, each calibrated in Hounsfield units and drawn on black. Every image is rendered on-device from one arterial-phase abdominal CT with 1&nbsp;mm slices, at one rendered pixel per screen pixel. Select an image to open it at full size.</p>
-    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      <figure>
-        <div class="figure-frame"><img src="img/cine-bone.webp" data-full="img/cine-bone-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering of the lower ribs, lumbar spine, pelvis and hips as ivory surfaces, seen obliquely from the front."></div>
-        <figcaption class="caption">Cinematic Bone · the default for CT. Bone is a closed ivory surface and nothing below +200&nbsp;HU is drawn.</figcaption>
-      </figure>
-      <figure>
-        <div class="figure-frame"><img src="img/cine-skeleton.webp" data-full="img/cine-skeleton-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering of the lower ribs, lumbar spine and pelvis from the front, in ivory on black."></div>
-        <figcaption class="caption">Cinematic Bone · the same look from the front.</figcaption>
-      </figure>
-      <figure>
-        <div class="figure-frame"><img src="img/cine-vascular.webp" data-full="img/cine-vascular-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering with the liver, kidneys, aorta and iliac arteries in crimson against ivory bone."></div>
-        <figcaption class="caption">Cinematic Vascular · contrast-filled vessels and enhancing organs in crimson against ivory bone.</figcaption>
-      </figure>
-      <figure>
-        <div class="figure-frame"><img src="img/cine-vascular-back.webp" data-full="img/cine-vascular-back-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering from behind: the kidneys in crimson either side of the ivory spine, under the lower ribs."></div>
-        <figcaption class="caption">Cinematic Vascular · from behind, the kidneys either side of the spine.</figcaption>
-      </figure>
-      <figure>
-        <div class="figure-frame"><img src="img/cine-rose.webp" data-full="img/cine-rose-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering with the liver and kidneys in blue-violet, vessels in rose and bone in pale rose-white."></div>
-        <figcaption class="caption">Cinematic Rose &amp; Blue · enhancing organs in blue-violet, vessels in rose, bone in pale rose-white.</figcaption>
-      </figure>
-      <figure>
-        <div class="figure-frame"><img src="img/cine-glow.webp" data-full="img/cine-glow-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering of the skeleton in ivory with the abdominal organs as a translucent orange glow."></div>
-        <figcaption class="caption">Cinematic Bone &amp; Glow · enhanced soft tissue as a faint orange glow around the skeleton.</figcaption>
-      </figure>
-    </div>
-    <p class="fine mt-8">Abdominal CT KiTS-00033 from the public, de-identified TCIA <em>C4KC-KiTS</em> collection (CC BY 3.0). Research and educational use only; not for diagnosis.</p>
-  </div>
-</section>
-
-<!-- ───────────────────────── organs ───────────────────────── -->
-<section id="organs" class="border-b border-line bg-panel/40">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow">AutoSeg · Cinematic</p>
-    <h2 class="h-section mt-3">Each organ, on its own</h2>
-    <p class="lede mt-4">AutoSeg labels the organs; the 3D view then shows only the ones you choose, each in its natural colour, with shading, shadows and gloss still computed from the scan's Hounsfield values. The heart and lungs are from a chest CT angiogram with 1&nbsp;mm slices, segmented on-device into 87 structures in about three minutes on an Apple M4; the abdominal organs are from the arterial-phase CT above. Select an image to open it at full size.</p>
-    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      <figure>
-        <div class="figure-frame"><img src="img/organ-heart.webp" data-full="img/organ-heart-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering of the heart with the aorta, its arch branches and the venae cavae, isolated from a chest CT, with a glossy tissue surface."></div>
-        <figcaption class="caption">Heart and great vessels · from the front: aorta and arch branches in red, venae cavae and brachiocephalic veins in violet.</figcaption>
-      </figure>
-      <figure>
-        <div class="figure-frame"><img src="img/organ-heart-left.webp" data-full="img/organ-heart-left-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering of the heart from the left with the aortic arch and descending aorta behind it."></div>
-        <figcaption class="caption">Heart and great vessels · from the left, the aortic arch passing over to the descending aorta.</figcaption>
-      </figure>
-      <figure>
-        <div class="figure-frame"><img src="img/organ-lungs.webp" data-full="img/organ-lungs-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering of the five lung lobes and the trachea, isolated; the left lung is partly collapsed."></div>
-        <figcaption class="caption">Lungs and trachea · the five lobes. The scan is of a patient with lung cancer, and the left lung is partly collapsed.</figcaption>
-      </figure>
-      <figure>
-        <div class="figure-frame"><img src="img/organ-heart-lungs.webp" data-full="img/organ-heart-lungs-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering of the heart and great vessels between the two lungs, seen obliquely."></div>
-        <figcaption class="caption">Heart, great vessels and lungs together.</figcaption>
-      </figure>
-      <figure>
-        <div class="figure-frame"><img src="img/organ-liver.webp" data-full="img/organ-liver-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering of the liver with the gallbladder and portal vein, isolated from an abdominal CT."></div>
-        <figcaption class="caption">Liver · with the gallbladder and the portal and splenic veins.</figcaption>
-      </figure>
-      <figure>
-        <div class="figure-frame"><img src="img/organ-kidneys.webp" data-full="img/organ-kidneys-2x.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Cinematic rendering of both kidneys with the aorta and inferior vena cava between them."></div>
-        <figcaption class="caption">Kidneys · with the adrenal glands, aorta and inferior vena cava.</figcaption>
-      </figure>
-    </div>
-    <p class="fine mt-8">Chest CT TCGA-17-Z058 from the public, de-identified TCIA <em>TCGA-LUAD</em> collection and abdominal CT KiTS-00033 from <em>C4KC-KiTS</em> (both CC BY 3.0). Organ outlines come from an AI model and are not checked by a reader here. Research and educational use only; not for diagnosis.</p>
-  </div>
-</section>
-
-<!-- ───────────────────────── segmentation in 3D ───────────────────────── -->
-<section id="surfaces" class="border-b border-line">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow">AXIO Workstation · Segmentation in 3D</p>
-    <h2 class="h-section mt-3 max-w-[22ch]">Every structure, as a surface you can check</h2>
-    <p class="lede mt-4">Each AutoSeg structure becomes a smooth surface calibrated to enclose its own segmented volume. Show it shaded, with its triangle mesh, or coloured by the direction it faces in the patient's axes.</p>
-
-    <div class="mt-10 grid gap-12 lg:grid-cols-2">
-      <div class="card">
-        <p class="eyebrow">Reading orientation colour</p>
-        <dl class="mt-4 space-y-3 text-[14px]">
-          <div class="flex justify-between gap-4"><dt class="font-semibold text-ink-1">Red</dt><dd class="text-right text-ink-2">faces the patient's left or right</dd></div>
-          <div class="flex justify-between gap-4"><dt class="font-semibold text-ink-1">Green</dt><dd class="text-right text-ink-2">faces front or back</dd></div>
-          <div class="flex justify-between gap-4"><dt class="font-semibold text-ink-1">Blue</dt><dd class="text-right text-ink-2">faces the head or the feet</dd></div>
-        </dl>
-        <p class="fine mt-5">Mixed hues mark oblique walls. Opposite directions share a colour, and the colour shows direction, not tissue — the same convention as diffusion-tensor colour maps and the viewer's orientation marker.</p>
-      </div>
-      <div class="card">
-        <p class="eyebrow">Case</p>
-        <dl class="mt-4 space-y-3 text-[14px]">
-          <div class="flex justify-between gap-4"><dt class="text-ink-3">Dataset</dt><dd class="text-right font-mono text-[13px]">TCIA LungCT-Diagnosis R_013</dd></div>
-          <div class="flex justify-between gap-4"><dt class="text-ink-3">Series</dt><dd class="text-right font-mono text-[13px]">Contrast-enhanced chest CT</dd></div>
-          <div class="flex justify-between gap-4"><dt class="text-ink-3">Volume</dt><dd class="text-right font-mono text-[13px]">512 × 512 × 67 · 0.62 × 0.62 × 5 mm</dd></div>
-          <div class="flex justify-between gap-4"><dt class="text-ink-3">Segmentation</dt><dd class="text-right font-mono text-[13px]">AutoSeg · on-device, Apple Metal</dd></div>
-          <div class="flex justify-between gap-4"><dt class="text-ink-3">Structures</dt><dd class="text-right font-mono text-[13px]">85 · 10,408 ml</dd></div>
-        </dl>
-      </div>
-    </div>
-
-    <div class="mt-12 grid gap-12 lg:grid-cols-2">
-        <figure>
-          <div class="figure-frame"><img src="img/seg-fill.webp" width="1600" height="825" loading="lazy" alt="Axial CT at the thoracic inlet with AI segmentation filled in colour: vertebra, spinal cord, back muscles, thyroid gland, oesophagus, carotid arteries, scapulae and humeral heads."></div>
-          <figcaption class="caption">The mask: fill overlay at the thoracic inlet (slice 67 of 67, WW 400 / WL 40) — vertebra and spinal cord, the deep back muscles, the thyroid gland either side of the trachea, the oesophagus, both common carotid arteries, the scapulae and both humeral heads, each in its own colour.</figcaption>
-        </figure>
-        <figure>
-          <div class="figure-frame"><img src="img/surf-lao-overlay.webp" width="1600" height="836" loading="lazy" alt="Surfaces of the lung lobes, heart, great vessels and spinal cord with their triangle mesh edges drawn on them, left anterior oblique."></div>
-          <figcaption class="caption">Surface + Wire, left anterior oblique: the same structures as surfaces, with the edges of their triangle meshes drawn on them. 21 structures, 523,728 triangles.</figcaption>
-        </figure>
-        <figure>
-          <div class="figure-frame"><img src="img/surf-lao-clear.webp" width="1600" height="836" loading="lazy" alt="The same view with translucent lung lobes, showing the heart and great vessels behind them."></div>
-          <figcaption class="caption">Clear lungs: the lobes turn translucent, so the heart and great vessels behind them stay in view.</figcaption>
-        </figure>
-        <figure>
-          <div class="figure-frame"><img src="img/surf-lao-wire-orient.webp" width="1600" height="836" loading="lazy" alt="Wireframe of the lung lobes and mediastinal structures, coloured by surface orientation."></div>
-          <figcaption class="caption">Wireframe in surface-orientation colour: every triangle edge, with hidden lines removed. The triangles are near-equilateral, and every change made to shape them is verified to stay within 0.05 mm of the surface.</figcaption>
-        </figure>
-        <figure>
-          <div class="figure-frame"><img src="img/surf-lao-orient.webp" width="1600" height="836" loading="lazy" alt="Shaded surfaces of the lung lobes and mediastinum coloured by orientation: anterior walls green, lateral walls red, the lung bases blue."></div>
-          <figcaption class="caption">Surface orientation: the anterior walls face forward (green), the lateral walls of the left lobes face left (red), and the lung bases face the feet (blue).</figcaption>
-        </figure>
-        <figure>
-          <div class="figure-frame"><img src="img/surf-rao-labels.webp" width="1600" height="836" loading="lazy" alt="Heart, aortic arch, descending aorta, venae cavae, pulmonary veins, brachiocephalic and subclavian vessels and the spinal cord, right anterior oblique."></div>
-          <figcaption class="caption">Right anterior oblique: the heart, the aortic arch and descending aorta, the superior and inferior venae cavae, the pulmonary veins, and the brachiocephalic and subclavian vessels above, with the spinal cord running behind.</figcaption>
-        </figure>
-        <figure>
-          <div class="figure-frame"><img src="img/surf-heart-right-labels.webp" width="1600" height="836" loading="lazy" alt="The heart from the patient's right with the superior and inferior venae cavae, pulmonary veins and left atrial appendage, triangle mesh overlaid."></div>
-          <figcaption class="caption">The heart from the patient's right, Surface + Wire, with the superior and inferior venae cavae, the pulmonary veins and the left atrial appendage. 15 structures, 158,252 triangles.</figcaption>
-        </figure>
-        <figure>
-          <div class="figure-frame"><img src="img/surf-heart-right-orient.webp" width="1600" height="836" loading="lazy" alt="The same view of the heart in orientation colour: walls facing right are red, anterior and posterior walls green."></div>
-          <figcaption class="caption">The same view in orientation colour: the walls facing the viewer — the patient's right — are red; walls turning toward the front or back go green.</figcaption>
-        </figure>
-        <figure>
-          <div class="figure-frame"><img src="img/surf-heart-top-labels.webp" width="1600" height="836" loading="lazy" alt="The heart and great vessels seen from above, with the superior vena cava, pulmonary veins, descending aorta and spinal cord."></div>
-          <figcaption class="caption">Seen from above: the heart and aorta, the superior vena cava (lavender), the pulmonary veins (slate), the descending aorta and the spinal cord (yellow).</figcaption>
-        </figure>
-        <figure>
-          <div class="figure-frame"><img src="img/surf-heart-top-orient.webp" width="1600" height="836" loading="lazy" alt="The same view from above in orientation colour."></div>
-          <figcaption class="caption">The same view in orientation colour: surfaces facing the head are blue, walls facing front or back green, and walls facing left or right red.</figcaption>
-        </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────── lung risk ───────────────────────── -->
-<section class="border-b border-line">
-  <div class="wrap py-20 md:py-28">
-    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-      <div class="lg:col-span-5">
-        <p class="eyebrow">Lung cancer risk</p>
-        <h2 class="h-section mt-3">A risk model, used within its limits</h2>
-        <p class="lede mt-4">A deep-learning model trained on the National Lung Screening Trial estimates cumulative lung cancer risk from one to six years out, and shows where in the scan it looked.</p>
-        <div class="mt-8 rounded-lg border border-bad/30 bg-bad/[0.06] p-5">
-          <p class="text-[14px] font-semibold text-bad">Shown as software output only</p>
-          <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">The model is validated on low-dose screening CT in adults aged 55–74 with a significant smoking history. The example here is a contrast-enhanced diagnostic scan — outside that population — so its numbers demonstrate that the engine runs and are not a valid risk assessment. An attention map is not a detection.</p>
-        </div>
-      </div>
-      <figure class="lg:col-span-7">
-        <div class="figure-frame"><img src="img/lungrisk.webp" width="1600" height="969" loading="lazy" alt="The Lung Cancer Risk panel: the model's attention in a colour scale over a chest CT slice, with the same map on the main image and the six-year risk."></div>
-        <figcaption class="caption">The Lung Cancer Risk panel: the model's attention, placed where it looked, in the panel and on the main image.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────── tumour response ───────────────────────── -->
-<section class="border-b border-line">
-  <div class="wrap py-20 md:py-28">
-    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-      <div class="lg:col-span-5">
-        <p class="eyebrow">Tumour response</p>
-        <h2 class="h-section mt-3">RECIST 1.1, outlined and followed</h2>
-        <p class="lede mt-4">Click a lesion and it is outlined in 3D; its RECIST diameters and volume are measured from the outline. At the next study each lesion is found again by the patient's anatomy and outlined the same way, and each follow-up gets its response.</p>
-        <div class="mt-8 rounded-lg border border-accent/30 bg-accent/[0.06] p-5">
-          <p class="text-[14px] font-semibold text-ink-1">The reader decides</p>
-          <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Every outline is a proposal. Where a lung mass meets the mediastinum, as here, the outline is closed along the lung's edge and the reader is asked to check it there. Responses are computed from the reader's measurements, and an override is kept beside the computed response with its reason.</p>
-        </div>
-      </div>
-      <figure class="lg:col-span-7">
-        <div class="figure-frame"><img src="img/recist.webp" width="1600" height="969" loading="lazy" alt="The Tumour response panel at baseline with one target lesion in the right upper lobe, and the lesion's 3D outline and long axis on the chest CT, beside the trachea and the mediastinum."></div>
-        <figcaption class="caption">One click on a right upper lobe mass: outlined in 3D up to the lung's edge where it meets the mediastinum, 40.6 × 18.0 mm and 14 mL, recorded as the baseline target lesion. A click anywhere on the mass gives the same outline.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────── specs ───────────────────────── -->
-<section id="specs" class="border-b border-line bg-panel/40">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow">Specifications</p>
-    <h2 class="h-section mt-3">What is inside, and what it needs</h2>
-    <div class="mt-12 grid gap-12 lg:grid-cols-2">
-      <div>
-        <h3 class="font-display text-[18px] font-semibold">Included</h3>
-        <table class="tbl mt-4"><tbody>
-          <tr><td>AXIO Workstation</td><td>Viewing, MPR, 3D, measurement</td></tr>
-          <tr><td>AXIO Engines</td><td>On-device AI, installed on first launch</td></tr>
-          <tr><td>AXIO Connect</td><td>Read-only DICOMweb PACS link</td></tr>
-          <tr><td>Licence activation</td><td>Offline, no licence server</td></tr>
-          <tr><td>Data</td><td>Images never leave the workstation</td></tr>
-          <tr><td>Intended use</td><td>Research and education</td></tr>
-        </tbody></table>
-      </div>
-      <div>
-        <h3 class="font-display text-[18px] font-semibold">Requirements</h3>
-        <table class="tbl mt-4"><tbody>
-          <tr><td>macOS</td><td>11 or later · Apple Silicon (Intel Macs: 2.8.8)</td></tr>
-          <tr><td>Windows</td><td>10 / 11 · x64</td></tr>
-          <tr><td>Memory</td><td>16 GB recommended</td></tr>
-          <tr><td>Acceleration</td><td>Apple Metal, NVIDIA CUDA or CPU</td></tr>
-          <tr><td>Disk</td><td>~6 GB for the AI runtime, once</td></tr>
-          <tr><td>Network</td><td>First-run setup only</td></tr>
-        </tbody></table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────── licensing ───────────────────────── -->
-<section id="licensing" class="border-b border-line">
-  <div class="wrap py-20 md:py-28">
-    <p class="eyebrow">Licensing</p>
-    <h2 class="h-section mt-3 max-w-[22ch]">Evaluate for 30 days, then license for your institution</h2>
-    <p class="lede mt-4">AXIO Medical is licensed to research institutions. Every installation starts as a 30-day trial of the complete workstation; an institutional licence key keeps it running after that.</p>
-
-    <div class="mt-12 grid gap-5 sm:grid-cols-2">
-      <div class="card flex flex-col">
-        <p class="eyebrow">Trial</p>
-        <h3 class="mt-3 font-display text-[20px] font-semibold">30 days, every feature</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">AXIO Workstation, AXIO Engines and AXIO Connect in full, for 30 days from the first launch. No account and no sign-up — download, install and run it on your own cases.</p>
-        <div class="mt-6"><a href="#download" class="btn-primary">Start 30-day trial</a></div>
-      </div>
-      <div class="card flex flex-col">
-        <p class="eyebrow">Institutional licence</p>
-        <h3 class="mt-3 font-display text-[20px] font-semibold">For departments and research groups</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-ink-2">A licence key for your institution, with terms, workstations and support agreed with you. Keys are checked on the workstation itself, so they work on air-gapped research machines.</p>
-        <div class="mt-6"><a href="mailto:godson@axiomaticresearch.com?subject=AXIO%20Medical%20institutional%20licence" class="btn-secondary">Contact licensing</a></div>
-      </div>
-    </div>
-    <p class="fine mt-6">Licensing enquiries: <a class="text-accent-tint underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href="mailto:godson@axiomaticresearch.com?subject=AXIO%20Medical%20institutional%20licence">godson@axiomaticresearch.com</a>. AXIO Medical is licensed for research and educational use; it is not a medical device.</p>
-  </div>
-</section>
-
-<!-- ───────────────────────── download ───────────────────────── -->
-<section id="download">
-  <div class="wrap py-20 md:py-28">
-    <div class="grid gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-5">
-        <p class="eyebrow">Download</p>
-        <h2 class="h-section mt-3">AXIO Medical 2.8.22</h2>
-        <p class="lede mt-4">The 30-day trial. No account needed and no telemetry; enter your institution's licence key to keep using it afterwards.</p>
-        <div class="mt-8 rounded-lg border border-accent/30 bg-accent/[0.06] p-5">
-          <p class="text-[14px] font-semibold text-ink-1">New in 2.8.22</p>
-          <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">The 3D tools are several times faster, with exactly the same results as before. Vessel emphasis takes under two seconds instead of about 24 on a 160-slice CT. Organ surfaces after AutoSeg build five times faster, on several processor cores at once. Opening a series in 3D, organ colours and the skin peel take half the time. AutoSeg on whole-body CT draws smoother boundaries, removes detached fragments and fills enclosed holes, and shows the volume of an organ the scan cuts off as &ldquo;&ge;&rdquo;. Setup now repairs itself. On Windows it installs the Microsoft Visual C++ runtime the AI engines need when a PC lacks it. On every platform, the first start of a new version checks the installed AI engines and puts back anything missing.</p>
-          <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.21</p>
-          <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Results leave the workstation as more standard DICOM objects. The segmentation exports as an RT Structure Set, with contours that follow the voxel edges, so a structure's volume from its contours equals its voxel volume. The outlined lesions of the nodule, tumour response and PET tools export as a DICOM segmentation, a TID 1500 measurement report and a structure set, each lesion with its axes, volume or SUV values and its category. Everything references the source images and is written to a folder you choose; nothing is sent anywhere. Multi-frame series, which results cannot reference image by image, are now refused by the export instead of being attempted.</p>
-          <details class="mt-4 border-t border-accent/20 pt-3">
-            <summary class="cursor-pointer text-[13.5px] font-medium text-accent-tint">Earlier versions, 2.8 to 2.8.20</summary>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.20</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">A solid interface: every panel, dialog and read-out is one opaque, neutral tone, with nothing blurred or see-through over the image. Cards are plain blocks, buttons and text fields look different from each other, and a status takes as much colour as it needs attention: a pass is quiet, a caution is amber, a failure is red. The analysis tools have new icons that show what each one measures, in a deep blue. MPR planes, the histogram and the transfer-function editor are drawn on neutral black instead of navy, so grey levels are read against a neutral surround. The histogram shows which values the display window covers.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.19</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Cinematic looks for soft tissue: skin, muscle under the skin, the lungs inside the rib cage, and the enhancing organs on a contrast-enhanced CT. Skin and muscle have the same Hounsfield values, so a new Skin peel removes the outer millimetres of the body, found from the CT itself with no segmentation. After AutoSeg, organ presets show one organ system on its own in lifelike colour: solid organs, digestive tract, heart and vessels, lungs, skeleton or muscles. Organ surfaces on thin-slice scans are smoother. In the toolbar, a selected tool is a solid colour for its category, and the integrity shield shows its result as a mark as well as a colour.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.18</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Compressed DICOM (JPEG, JPEG-LS, JPEG 2000, RLE) and multi-frame objects open, and files are recognised by content, not by name. An embedded icon or a nested sequence can no longer replace an image's size, pixels or patient details. In 2D, each viewport shows its own orientation letters and corner text, measurements read millimetres only when the image states a pixel size, the window follows the DICOM functions, and non-square pixels are drawn at their true shape. 3D is rendered at the screen's full resolution on black, with cinematic looks: bone as a solid ivory surface, vessels and organs in colour.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.17</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Physics Analysis masks and measurements stay on the image through scrolling, zoom, side panels, window resizes and layout changes, and the masks follow the slice through the analysed series. Physics Analysis runs about seven times faster. On macOS, copy and paste work in every text field, the licence key included.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.16</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Clinical tests: coronary calcium (Agatston, CAC-DRS) on non-contrast chest CT, each lesion confirmed by the reader; Brock and Mayo malignancy probability for each nodule; tumour radiomics after IBSI image processing, benchmarked against the IBSI reference values. Run all tests writes a PDF report with labelled anatomy images. The outline of a lung lesion against the mediastinum no longer depends on where it is clicked.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.15</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Lung lesions that touch the mediastinum or chest wall are outlined to the lung's edge instead of running on into it, and the reader is asked to check the outline there. A lesion beside the trachea takes its edge from the lung, not from the airway's air. Applies to tumour response and nodule measurement.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.14</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Tumour response by RECIST 1.1: record target and non-target lesions, outline each in 3D with one click (its diameters and volume measured from the outline), and at the next study find every lesion again by the patient's anatomy and outline it the same way. Each follow-up gets its response and the case its best overall response, with every rule of the guideline and its 2016 update applied, and the reader's decision kept beside the computed one. A redrawn toolbar, each button in its own colour.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.13</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">The lung cancer risk attention map is drawn where the model actually looked, by replaying its own preprocessing — earlier versions stretched it over the series, up to 40 mm off. The panel adds risk within each year, the five ensemble members, and checks of the scan against what the model was developed on.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.12</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Every finding of an independent accuracy audit is corrected: the aortic diameter is measured perpendicular to the vessel, bone density follows the published L1 method, Lung-RADS applies v2022's size thresholds, PET SUV reconciles time zones, and tilted series are blocked from 3D. The AI engines now load on macOS 27.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.10</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">The de-identified export can remove faces from head CT and MR — eyes, nose, mouth and jaw — without touching the brain. Nodule measurements warn when the structure runs on as a vessel, and you can set a nodule's Lung-RADS category yourself.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8.9</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Every biomarker is checked against how the scan was acquired before it is graded, and compared with the patient's earlier studies. Export results to PACS as DICOM SEG and SR, read lung screening CTs with Lung-RADS v2022 and optional nodule detection, measure PET lesions (SUVpeak, tumour volume, TLG) and whole-slice body composition at L3, save viewing layouts per study type, and export de-identified DICOM.</p>
-            <p class="mt-3 text-[14px] font-semibold text-ink-1">New in 2.8</p>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-ink-2">Cinematic 3D with soft studio lighting, gloss only where the scan has a real boundary, and clip planes that show the CT on the cut face. Smooth 3D navigation, MR and PET volumes in 3D, and measurements validated against an independent reference on public clinical series.</p>
-          </details>
-        </div>
-      </div>
-      <div class="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-        <div class="card flex flex-col">
-          <h3 class="font-display text-[18px] font-semibold">macOS</h3>
-          <p class="mt-1 text-[13px] text-ink-3">macOS 11+ · Apple Silicon (M1 and later)</p>
-          <div class="mt-6 flex flex-col gap-3">
-            <a class="btn-primary" href="https://github.com/godsonj64/axiomedical3-releases/releases/download/v2.8.22/AXIO.Medical-2.8.22-arm64.dmg">Disk image <span class="font-normal opacity-80">· 112 MB</span></a>
-            <a class="btn-secondary" href="https://github.com/godsonj64/axiomedical3-releases/releases/download/v2.8.22/AXIO.Medical-2.8.22-arm64-mac.zip">Zipped app <span class="font-normal text-ink-3">· 123 MB</span></a>
-          </div>
-          <p class="fine mt-3">Intel Mac? <a class="text-accent-tint underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href="https://github.com/godsonj64/axiomedical3-releases/releases/tag/v2.8.8">2.8.8</a> is the last version for Intel Macs.</p>
-        </div>
-        <div class="card flex flex-col">
-          <h3 class="font-display text-[18px] font-semibold">Windows</h3>
-          <p class="mt-1 text-[13px] text-ink-3">Windows 10 / 11 · x64</p>
-          <div class="mt-6 flex flex-col gap-3">
-            <a class="btn-primary" href="https://github.com/godsonj64/axiomedical3-releases/releases/download/v2.8.22/AXIO.Medical.Setup.2.8.22.exe">Installer <span class="font-normal opacity-80">· 103 MB</span></a>
-            <a class="btn-secondary" href="https://github.com/godsonj64/axiomedical3-releases/releases/download/v2.8.22/AXIO.Medical.2.8.22.exe">Portable <span class="font-normal text-ink-3">· 103 MB</span></a>
-          </div>
-        </div>
-        <div class="sm:col-span-2">
-          <p class="fine">These builds are not signed with a paid code-signing certificate. On macOS, open the app once, then choose <span class="text-ink-2">Open Anyway</span> under System Settings → Privacy &amp; Security; on Windows, choose <span class="text-ink-2">More info → Run anyway</span> if SmartScreen appears. Verify downloads against the SHA-256 checksums in the <a class="text-accent-tint underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href="https://github.com/godsonj64/axiomedical3-releases/releases/tag/v2.8.22">release notes</a>.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
+  <p class="fine" style="margin-top:3rem">These builds are not signed with a paid certificate. On Windows, choose More info, then Run anyway. On a Mac, open the app once, then choose Open Anyway under System Settings, Privacy &amp; Security. Checksums are in the <a href="https://github.com/godsonj64/axiomedical3-releases/releases/tag/v2.10.0">release notes</a>.</p>
+</div></section>
 </main>
-
-<footer class="border-t border-line bg-panel">
-  <div class="wrap grid gap-10 py-12 md:grid-cols-12">
-    <div class="md:col-span-5">
-      <img src="img/logo.png" alt="AXIO Medical" class="h-7 w-auto" width="66" height="28">
-      <p class="fine mt-4">Developed by <span class="text-ink-2">Godson Johnson</span> · Axiomatic Research · <span data-year>2026</span>.<br>AXIO Medical is licensed software. Licensing: <a class="text-accent-tint underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href="mailto:godson@axiomaticresearch.com?subject=AXIO%20Medical%20institutional%20licence">godson@axiomaticresearch.com</a></p>
-    </div>
-    <div class="md:col-span-7">
-      <p class="fine">Imaging shown is from the public, de-identified TCIA <em>LungCT-Diagnosis</em>, <em>C4KC-KiTS</em> and <em>TCGA-LUAD</em> collections (CC BY 3.0).</p>
-      <p class="mt-4 text-[12px] leading-relaxed text-ink-4">Not cleared by the FDA, CE-marked, or approved by any regulatory authority for clinical use. All quantitative outputs are exploratory and must be interpreted by qualified researchers. Not for primary diagnosis or clinical decision-making.</p>
-    </div>
-  </div>
-</footer>
-
-<div id="lightbox" hidden class="fixed inset-0 z-[200] flex cursor-zoom-out items-center justify-center bg-ground/95 p-6 md:p-10" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
-  <button id="lbClose" type="button" aria-label="Close" class="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-2 hover:bg-panel-2 hover:text-ink-1">
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
-  </button>
-  <img id="lbImg" alt="" class="max-h-full max-w-full rounded-lg border border-line-strong">
-</div>
-
-<script src="assets/app.js" defer></script>
+<footer class="end"><div class="in">
+  <div><img src="img/logo.png" alt="AXIO Medical" width="94" height="40"><p style="margin-top:1.4rem">Developed by Godson Johnson, Axiomatic Research, 2026.</p><p>Licensing: <a href="mailto:godson@axiomaticresearch.com?subject=AXIO%20Medical%20institutional%20licence">godson@axiomaticresearch.com</a></p></div>
+  <ul><li><a href="index.html#radiotherapy">Radiotherapy</a></li><li><a href="index.html#tools">Tools</a></li><li><a href="index.html#evidence">Evidence</a></li><li><a href="overview.html">All features</a></li><li><a href="releases.html">Releases</a></li><li><a href="index.html#download">Download</a></li></ul>
+  <div><p>AXIO Medical is for research and education. It is not cleared by the FDA, CE-marked or approved by any authority for clinical use. It must not be used for diagnosis, or to plan, check or deliver a treatment.</p><p>Images are from public, de-identified collections: LIDC-IDRI, Pancreas-CT, C4KC-KiTS, LungCT-Diagnosis and TCGA-LUAD at The Cancer Imaging Archive (CC BY 3.0).</p></div>
+</div></footer>
+<dialog aria-label="Enlarged picture"><img alt=""><button class="btn line small" type="button">Close</button></dialog>
+<script src="assets/axio.js"></script>
 </body>
 </html>
