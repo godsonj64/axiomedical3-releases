@@ -146,3 +146,4 @@ dialog { max-width: none; max-height: none; width: 100vw; height: 100dvh; margin
 }
 @media (max-width: 460px) { .points.four { grid-template-columns: minmax(0, 1fr); } .row .btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+.doc figure img { height: auto; }
