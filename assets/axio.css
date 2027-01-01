@@ -147,3 +147,9 @@ dialog { max-width: none; max-height: none; width: 100vw; height: 100dvh; margin
 @media (max-width: 460px) { .points.four { grid-template-columns: minmax(0, 1fr); } .row .btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 .doc figure img { height: auto; }
+/* Results against published limits: a table, and on a phone one block for each test. */
+.limits table { min-width: 0; table-layout: fixed; } .limits thead th:nth-child(1) { width: 42%; } .limits thead th:nth-child(2) { width: 24%; } .limits tbody th { padding-top: 34px; font-size: 1.15rem; }
+@media (max-width: 720px) {
+  .limits thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .limits table, .limits tbody, .limits tr, .limits th, .limits td { display: block; }
+  .limits tr { padding: 13px 0; border-bottom: 1px solid var(--paper-line); } .limits tr:first-child { padding: 0; border: 0; } .limits td { padding: 2px 0; border: 0; } .limits td:nth-child(2)::before { content: "Limit: "; } .limits td:nth-child(3)::before { content: "AXIO: "; color: var(--ink); }
+}
